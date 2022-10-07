@@ -47,4 +47,10 @@ Next we can start the Crhome Browser and invoking the debug tools:
 chrome://inspect
 ```
 
-There we open the `Open dedicated DevTools for Node`:
+There we open at first `Discover network targets` in order to add another port for target discovery:
+![](https://github.com/fkie-cad/friTap/blob/main/images/debugging/before_set_port.png)
+Set it to `127.0.0.1:1337`:
+![](https://github.com/fkie-cad/friTap/blob/main/images/debugging/set_debug_port.png)
+
+Now we should already see a difference below. Next we open the DevTools for Node by click at `Open dedicated DevTools for Node`:
+![](https://github.com/fkie-cad/friTap/blob/main/images/after_setting_the_port.png)
