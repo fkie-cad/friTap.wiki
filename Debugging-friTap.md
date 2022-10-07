@@ -19,7 +19,8 @@ sudo -E ./friTap.py -d -v -p mypthunderpcap.pcap 18813
 Start logging
 Press Ctrl+C to stop logging.
 [*] Running Script
-[*] starting debug mode on Port 1337
+[!] running in debug mode
+[!] Chrome Inspector server listening on port 1337
 [*] libnspr4.so found & will be hooked on Linux!
 [***] Found PR_Write 0x7f20710cd450
 [***] Found PR_Read 0x7f20710cd440
