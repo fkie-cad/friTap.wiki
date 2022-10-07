@@ -6,7 +6,7 @@ This project was inspired by [SSL_Logger](https://github.com/google/ssl_logger) 
 
 ## News
 
-2022-10-05 [friTap](https://pypi.org/project/friTap/) 1.0.5 is out.
+### 2022-10-05 [friTap](https://pypi.org/project/friTap/) 1.0.5 is out.
 
 - add debugging feature
 - pip package support
