@@ -41,3 +41,10 @@ Press Ctrl+C to stop logging.
 [*] Linux dynamic loader hooked.
 [*] Logging TLS plaintext as pcap to mypthunderpcap.pcap
 ```
+
+Next we can start the Crhome Browser and invoking the debug tools:
+```
+chrome://inspect
+```
+
+There we open the `Open dedicated DevTools for Node`:
