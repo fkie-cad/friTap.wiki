@@ -1,1 +1,1 @@
-Debugging
+[Debugging](https://github.com/fkie-cad/friTap/wiki/Debugging-friTap)
