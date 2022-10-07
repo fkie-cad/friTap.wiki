@@ -49,8 +49,21 @@ chrome://inspect
 
 There we open at first `Discover network targets` in order to add another port for target discovery:
 ![](https://github.com/fkie-cad/friTap/blob/main/images/debugging/before_set_port.png)
+
 Set it to `127.0.0.1:1337`:
+
 ![](https://github.com/fkie-cad/friTap/blob/main/images/debugging/set_debug_port.png)
 
 Now we should already see a difference below. Next we open the DevTools for Node by click at `Open dedicated DevTools for Node`:
-![](https://github.com/fkie-cad/friTap/blob/main/images/after_setting_the_port.png)
+
+
+![](https://github.com/fkie-cad/friTap/blob/main/images/debugging/after_setting_the_port.png)
+
+In a new window we should now see - depending on the preferences - an empty window or the running agent script (here inside Chrome Inspector called `_script1` the following debug window:
+![](https://github.com/fkie-cad/friTap/blob/main/images/debugging/start_Debugging.png)
+
+In this window we can set breakpoints and pause the execution. Unfortunately Chrome Inspector is not able to resolve to the right path of 
+
+![](https://github.com/fkie-cad/friTap/blob/main/images/debugging/nodes.png)
+
+But beside this everything works as expected. Therefore we can still set the breakpoints in the ``
