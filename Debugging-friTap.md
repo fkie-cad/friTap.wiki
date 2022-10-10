@@ -65,7 +65,9 @@ In a new window we should now see - depending on the preferences - an empty wind
 In this window we can set breakpoints and pause the execution. Unfortunately Chrome Inspector is not able to resolve to the right path when a breakpoint gets hit. 
 ![](https://github.com/fkie-cad/friTap/blob/main/images/debugging/error_file_not_found.png)
 
-As a result, we may not even realize that our breakpoints are being hit. Here it might help to have a close look into the debug window: 
+As a result, we may not even realize that our breakpoints are being hit. Here it might help to have a close look into the debug window:
+
+ 
 ![](https://github.com/fkie-cad/friTap/blob/main/images/debugging/debugging_2.png)
 
 But beside this everything works as expected. Therefore we can still see the call stack and the value of the current variables. 
