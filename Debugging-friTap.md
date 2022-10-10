@@ -62,8 +62,12 @@ Now we should already see a difference below. Next we open the DevTools for Node
 In a new window we should now see - depending on the preferences - an empty window or the running agent script (here inside Chrome Inspector called `_script1` the following debug window:
 ![](https://github.com/fkie-cad/friTap/blob/main/images/debugging/start_Debugging.png)
 
-In this window we can set breakpoints and pause the execution. Unfortunately Chrome Inspector is not able to resolve to the right path of 
+In this window we can set breakpoints and pause the execution. Unfortunately Chrome Inspector is not able to resolve to the right path when a breakpoint gets hit. 
+![](https://github.com/fkie-cad/friTap/blob/main/images/debugging/error_file_not_found.png)
+
+Therefore it might happen that even not recognize that the our breakpoints get hit (have a close look into the debug window to notice it). 
+![](https://github.com/fkie-cad/friTap/blob/main/images/debugging/debugging_2.png)
+
+But beside this everything works as expected. Therefore we can still see the call stack and the value of the current variables. In order to see during debugging the contents we can add our friTap folder from the filesystem:
 
 ![](https://github.com/fkie-cad/friTap/blob/main/images/debugging/nodes.png)
-
-But beside this everything works as expected. Therefore we can still set the breakpoints in the ``
