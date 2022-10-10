@@ -6,6 +6,11 @@ This project was inspired by [SSL_Logger](https://github.com/google/ssl_logger) 
 
 ## News
 
+### 2022-10-10 [friTap](https://pypi.org/project/friTap/) 1.0.6 is out.
+
+- some refactor fixes for windows
+- fixes to allow debugging with frida >= 16
+
 ### 2022-10-05 [friTap](https://pypi.org/project/friTap/) 1.0.5 is out.
 
 - add [debugging feature](https://github.com/fkie-cad/friTap/commit/a4688b66bb95def581a1ed764c44a917bddee504). More infos about its uage can be found [here](https://github.com/fkie-cad/friTap/wiki/Debugging-friTap).
