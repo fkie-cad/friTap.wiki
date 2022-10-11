@@ -19,8 +19,10 @@ sudo -E ./friTap.py -d -v -p mypthunderpcap.pcap 18813
 Start logging
 Press Ctrl+C to stop logging.
 [*] Running Script
+
 [!] running in debug mode
 [!] Chrome Inspector server listening on port 1337
+
 [*] libnspr4.so found & will be hooked on Linux!
 [***] Found PR_Write 0x7f20710cd450
 [***] Found PR_Read 0x7f20710cd440
@@ -42,7 +44,7 @@ Press Ctrl+C to stop logging.
 [*] Logging TLS plaintext as pcap to mypthunderpcap.pcap
 ```
 
-Next we can start the Crhome Browser and invoking the debug tools:
+Next we can start the Chrome Browser and invoking the debug tools:
 ```
 chrome://inspect
 ```
@@ -75,3 +77,5 @@ But beside this everything works as expected. Therefore we can still see the cal
 In order to see during debugging the contents we can add our friTap folder from the filesystem:
 
 ![](https://github.com/fkie-cad/friTap/blob/main/images/debugging/nodes.png)
+
+A general introduction into the Chrome Inspector for debugging [can be found here](https://javascript.info/debugging-chrome).
