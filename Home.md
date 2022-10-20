@@ -6,6 +6,14 @@ This project was inspired by [SSL_Logger](https://github.com/google/ssl_logger) 
 
 ## News
 
+### 2022-10-20 [friTap](https://pypi.org/project/friTap/1.0.7.0) 1.0.7 is out.
+
+- some fixes for iOS and Android (thx [MjG345](https://github.com/MjG345) for reporting this issue)
+- created a legacy script when working with frida < 16
+- we are now waiting for a ssl library to be initialized (thx [MjG345](https://github.com/MjG345) for pointing this)
+- add dynamic loader support for iOS and MacOS
+- now we handle the stopping of the target process
+
 ### 2022-10-10 [friTap](https://pypi.org/project/friTap/) 1.0.6 is out.
 
 - some refactor fixes for windows
