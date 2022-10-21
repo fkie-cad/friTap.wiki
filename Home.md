@@ -6,6 +6,11 @@ This project was inspired by [SSL_Logger](https://github.com/google/ssl_logger) 
 
 ## News
 
+
+### 2022-10-20 [friTap](https://pypi.org/project/friTap/1.0.7.1) 1.0.7.1 is out.
+
+- fixed the detaching bug
+
 ### 2022-10-20 [friTap](https://pypi.org/project/friTap/1.0.7.0) 1.0.7 is out.
 
 - some fixes for iOS and Android (thx [MjG345](https://github.com/MjG345) for reporting this issue)
