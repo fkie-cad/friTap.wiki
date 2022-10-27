@@ -6,6 +6,9 @@ This project was inspired by [SSL_Logger](https://github.com/google/ssl_logger) 
 
 ## News
 
+### 2022-10-20 [friTap](https://pypi.org/project/friTap/1.0.7.3/) 1.0.7.3 is out.
+- fixed issue when removing a [provider on Android](https://github.com/fkie-cad/friTap/issues/1)
+- suppress warnings from scapy on iOS/MacOS
 
 ### 2022-10-20 [friTap](https://pypi.org/project/friTap/1.0.7.1) 1.0.7.1 is out.
 
