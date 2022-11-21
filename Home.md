@@ -6,6 +6,13 @@ This project was inspired by [SSL_Logger](https://github.com/google/ssl_logger) 
 
 ## News
 
+### 2022-11-21 [friTap](https://pypi.org/project/friTap/1.0.8.0/) 1.0.8.0 is out.
+- add SSPI tls key extraction support
+- add offset feature to main supported libraries
+- add `--experimental` flag for none stable features
+- removed old Obj.avaible check for OpenSSL on Android
+
+
 ### 2022-10-20 [friTap](https://pypi.org/project/friTap/1.0.7.3/) 1.0.7.3 is out.
 - fixed issue when removing a [provider on Android](https://github.com/fkie-cad/friTap/issues/1)
 - suppress warnings from scapy on iOS/MacOS
