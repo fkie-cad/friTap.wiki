@@ -6,7 +6,7 @@ This project was inspired by [SSL_Logger](https://github.com/google/ssl_logger) 
 
 ## News
 
-### 2022-11-21 [friTap](https://pypi.org/project/friTap/1.0.8.3/) 1.0.8.3 is out.
+### 2022-12-07 [friTap](https://pypi.org/project/friTap/1.0.8.3/) 1.0.8.3 is out.
 - improved SSPI key extraction support
 - removed some log bugs when hooking windows APIs
 
