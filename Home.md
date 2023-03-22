@@ -6,6 +6,10 @@ This project was inspired by [SSL_Logger](https://github.com/google/ssl_logger) 
 
 ## News
 
+## 2023-03-22 [friTap](https://pypi.org/project/friTap/1.0.9.6/) 1.0.9.6 is out.
+- add a first version to alter the plaintext traffic 
+- minor fixes in the requirements.txt
+
 ## 2022-12-15 [friTap](https://pypi.org/project/friTap/1.0.9.0/) 1.0.9.0 is out.
 - improved SSPI 
 - `--version` to get the version of friTap
