@@ -1,21 +1,49 @@
-When we want to debug our friTap script we have at first compile our changes to the friTap-agent script `_ssl_log.js`. For this run our docker compiling instance from the repo root folder:
+# Debugging friTap
+
+This page explains how to debug friTap’s TypeScript agent using Frida’s V8 Inspector integration (Chrome DevTools).
+
+## 1) Compile the agent (`_ssl_log.js`)
+
+When debugging friTap, you typically modify the TypeScript agent (e.g., `agent/ssl_log.ts`). Before running friTap, compile your changes into the JavaScript bundle that friTap loads (`friTap/_ssl_log.js`).
+
+### Recommended: local build via `frida-tools`
+
+Install/update Frida and the CLI tooling, then compile using `frida-compile`:
 
 ```bash
-$ ./compile_agent.sh
+python -m pip install -U frida frida-tools
+frida-compile agent/ssl_log.ts -o friTap/_ssl_log.js -S
 ```
-Alternative just run frida-compile:
+
+**Tip:** `-S` embeds source maps, which makes stack traces and debugging in DevTools less painful.
+
+### Deprecated: Docker-based compiler
+
+> **Deprecated:** The Docker-based compile flow is kept for compatibility only and may be removed in a future release.
+> Prefer the local `frida-compile` workflow above.
+
+From the repo root:
 
 ```bash
-$ ./frida-compile agent/ssl_log.ts -o friTap/_ssl_log.js
+./compile_agent.sh
 ```
 
-Next we have to run friTap with the `-d`-flag (debug flag) which allows:
-- printing content to the terminal via the `devlog()`-statement from the Typescript code
-- starting friTap with the Chrome Inspector server running on port 1337
+## 2) Start friTap in debug mode
 
-Here an example running friTap to debug its agent (`_ssl_log.js`) while hooking thunderbird:
+Run friTap with the `-d` flag (debug mode). This enables:
+
+- printing debug messages from TypeScript via `devlog()`
+- a Chrome DevTools Inspector server listening on `127.0.0.1:1337`
+
+Example: debugging the agent while hooking Thunderbird:
+
 ```bash
 sudo -E ./friTap.py -d -v -p mypthunderpcap.pcap 18813
+```
+
+Example output:
+
+```text
 Start logging
 Press Ctrl+C to stop logging.
 [*] Running Script
@@ -26,56 +54,68 @@ Press Ctrl+C to stop logging.
 [*] libnspr4.so found & will be hooked on Linux!
 [***] Found PR_Write 0x7f20710cd450
 [***] Found PR_Read 0x7f20710cd440
-[***] Found PR_FileDesc2NativeHandle 0x7f20710e6dd0
-[***] Found PR_GetPeerName 0x7f20710cd5d0
-[***] Found PR_GetSockName 0x7f20710cd5c0
-[***] Found PR_GetNameForIdentity 0x7f20710ce680
-[***] Found PR_GetDescType 0x7f20710cd420
-[***] Found PK11_ExtractKeyValue 0x7f2071055140
-[***] Found PK11_GetKeyData 0x7f20710551f0
-[***] Found SSL_ImportFD 0x7f2070e55060
-[***] Found SSL_GetSessionID 0x7f2070e4fed0
-[***] Found SSL_HandshakeCallback 0x7f2070e4ed90
-[***] Found getpeername 0x7f207145c730
-[***] Found getsockname 0x7f207145c760
-[***] Found ntohs 0x7f207146b780
-[***] Found ntohl 0x7f207146b770
+...
 [*] Linux dynamic loader hooked.
 [*] Logging TLS plaintext as pcap to mypthunderpcap.pcap
 ```
 
-Next we can start the Chrome Browser and invoking the debug tools:
-```
+## 3) Attach Chrome DevTools
+
+Open Chrome and go to:
+
+```text
 chrome://inspect
 ```
 
-There we open at first `Discover network targets` in order to add another port for target discovery:
+Depending on your Chrome version, you will see **“Configure…”** or **“Discover network targets”**.
+
+1. Click **Configure…** / **Discover network targets**
+2. Add the target: `127.0.0.1:1337`
+3. You should now see a new “target” appear (Frida/Node-style inspector endpoint)
+4. Click **Inspect** / **Open dedicated DevTools for Node**
+
+The following screenshots show the general flow (UI labels may differ across Chrome versions):
+
 ![](https://github.com/fkie-cad/friTap/blob/main/images/debugging/before_set_port.png)
 
 Set it to `127.0.0.1:1337`:
 
 ![](https://github.com/fkie-cad/friTap/blob/main/images/debugging/set_debug_port.png)
 
-Now we should already see a difference below. Next we open the DevTools for Node by click at `Open dedicated DevTools for Node`:
-
+After that, you should see a new target and be able to open DevTools:
 
 ![](https://github.com/fkie-cad/friTap/blob/main/images/debugging/after_setting_the_port.png)
 
-In a new window we should now see - depending on the preferences - an empty window or the running agent script (here inside Chrome Inspector called `_script1` the following debug window:
+Once DevTools is open, you can set breakpoints, step through execution, and inspect variables:
+
 ![](https://github.com/fkie-cad/friTap/blob/main/images/debugging/start_Debugging.png)
 
-In this window we can set breakpoints and pause the execution. Unfortunately Chrome Inspector is not able to resolve to the right path when a breakpoint gets hit. 
+## 4) Known quirks and workarounds
+
+### Breakpoints hit, but “file not found” / wrong path
+
+Chrome DevTools may fail to resolve the original source path when a breakpoint is hit:
+
 ![](https://github.com/fkie-cad/friTap/blob/main/images/debugging/error_file_not_found.png)
 
-As a result, we may not even realize that our breakpoints are being hit. Here it might help to have a close look into the debug window:
+Even when this happens, breakpoints are usually still hit—watch for the paused state and the call stack/locals:
 
- 
 ![](https://github.com/fkie-cad/friTap/blob/main/images/debugging/debugging_2.png)
 
-But beside this everything works as expected. Therefore we can still see the call stack and the value of the current variables. 
-
-In order to see during debugging the contents we can add our friTap folder from the filesystem:
+A practical workaround is to add your local repo folder to the DevTools workspace (Sources panel):
 
 ![](https://github.com/fkie-cad/friTap/blob/main/images/debugging/nodes.png)
 
-A general introduction into the Chrome Inspector for debugging [can be found here](https://javascript.info/debugging-chrome).
+## 5) Frida 17+ bridge note (Java / ObjC)
+
+Starting with **Frida 17.0.0**, language-specific bridges are no longer bundled with the GumJS runtime.  
+If your scripts rely on `Java.*` or `ObjC.*`, you must install the bridges explicitly and import them in TypeScript.
+
+Install bridges using `frida-pm`:
+
+```bash
+frida-pm install frida-objc-bridge frida-java-bridge
+```
+
+For a general introduction to debugging with Chrome DevTools, see:
+https://javascript.info/debugging-chrome
